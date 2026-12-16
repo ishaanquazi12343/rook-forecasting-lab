@@ -53,3 +53,29 @@ def test_staffing_comparison_perfect_forecast_has_no_gap():
     out = staffing_comparison(preds, "model").set_index("plan")
     assert out.loc["forecast plan", "absolute_gap_hours"] == 0
     assert out.loc["flat plan", "absolute_gap_hours"] > 0
+
+
+def test_real_data_expansion_counts_nights_and_skips_cancelled():
+    from rook.real_data import daily_in_house
+
+    raw = pd.DataFrame({
+        "hotel": ["City Hotel"] * 3,
+        "is_canceled": [0, 0, 1],
+        "arrival_date_year": [2016] * 3, "arrival_date_month": ["March"] * 3, "arrival_date_day_of_month": [1, 2, 1],
+        "stays_in_weekend_nights": [0, 0, 0], "stays_in_week_nights": [3, 1, 5],
+    })
+    out = daily_in_house(raw).set_index("date")["rooms_in_house"]
+    # booking A covers Mar 1,2,3; booking B covers Mar 2; booking C was cancelled
+    assert out[pd.Timestamp("2016-03-01")] == 1
+    assert out[pd.Timestamp("2016-03-02")] == 2
+    assert out[pd.Timestamp("2016-03-03")] == 1
+    assert pd.Timestamp("2016-03-04") not in out.index
+
+
+def test_real_data_series_is_valid():
+    from rook.real_data import load_real_hotel
+
+    df = load_real_hotel("City Hotel")
+    assert not df["is_synthetic"].any()
+    assert df["occupancy_rate"].between(0, 1).all() and df["occupancy_rate"].max() == 1
+    assert df["date"].is_monotonic_increasing and df["date"].diff().dropna().eq(pd.Timedelta(days=1)).all()

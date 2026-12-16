@@ -181,3 +181,6 @@ cython_debug/
 .cursorindexingignore
 # Generated data (recreate with scripts/run_evaluation.py)
 data/*.csv
+
+# Downloaded raw data (re-downloaded by src/rook/real_data.py)
+data/raw/

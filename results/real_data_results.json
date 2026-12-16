@@ -1,0 +1,46 @@
+{
+ "City Hotel": {
+  "days": 779,
+  "start": "2015-07-15",
+  "end": "2017-08-31",
+  "metrics": [
+   {
+    "model": "seasonal_naive",
+    "MAE": 0.0504,
+    "RMSE": 0.082
+   },
+   {
+    "model": "gradient_boosting",
+    "MAE": 0.0487,
+    "RMSE": 0.0573
+   }
+  ],
+  "top_features": {
+   "doy_cos": 0.781,
+   "lag_364": 0.098,
+   "mean_7_lag28": 0.037
+  }
+ },
+ "Resort Hotel": {
+  "days": 779,
+  "start": "2015-07-15",
+  "end": "2017-08-31",
+  "metrics": [
+   {
+    "model": "seasonal_naive",
+    "MAE": 0.0221,
+    "RMSE": 0.0313
+   },
+   {
+    "model": "gradient_boosting",
+    "MAE": 0.039,
+    "RMSE": 0.0441
+   }
+  ],
+  "top_features": {
+   "doy_cos": 0.794,
+   "lag_364": 0.071,
+   "mean_28_lag28": 0.038
+  }
+ }
+}
