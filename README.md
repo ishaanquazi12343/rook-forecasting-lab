@@ -46,7 +46,7 @@ Run `python scripts/run_real_evaluation.py` (downloads the data once; a small de
 
 What this says: on the city hotel, gradient boosting is about equal on average error and noticeably better on large misses (RMSE). **On the resort hotel the simple benchmark is clearly better.** With only about 26 months of data, roughly 11 months of it usable for training after the one-year lag, a flexible model has little to learn from, and I did not tune anything. I report this as it came out rather than choosing the setting that favours the model.
 
-Caveats: two hotels, one split, one season in the test window (summer 2017), the proxy scale uses each hotel's overall busiest day (including the test period), and the ordinal weekday patterns of a resort differ from a city hotel.
+Caveats: two hotels, one split, one season in the test window (summer 2017), the proxy scale uses each hotel's overall busiest day (including the test period), and weekday patterns differ between a resort and a city hotel.
 
 ## Install and run
 
